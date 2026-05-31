@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-body overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(29, 32, 38, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 181, 160, 0.1);
+  }
+  
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:bg-surface-container/80 hover:border-primary/30 hover:-translate-y-2;
+  }
+  
+  .hero-gradient {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 86, 37, 0.15) 0%, rgba(16, 19, 26, 0) 70%);
+  }
+  
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-tertiary-container;
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Add to existing index.css */
+
+/* 3D Card Effect */
+.hover-3d {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-3d:hover {
+  transform: translateY(-8px) rotateX(2deg);
+  box-shadow: 0 25px 40px -12px rgba(255, 86, 37, 0.3);
+}
+
+/* Price Highlight Animation */
+@keyframes priceGlow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255, 86, 37, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 86, 37, 0.6);
+  }
+}
+
+.price-glow {
+  animation: priceGlow 2s ease-in-out infinite;
+}
+
+/* 3D Button Effect */
+.btn-3d {
+  position: relative;
+  transition: all 0.2s ease;
+  transform-style: preserve-3d;
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
+}
+
+/* Floating Animation */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(2deg);
+  }
+}
+
+.float-3d {
+  animation: float3d 4s ease-in-out infinite;
+}
