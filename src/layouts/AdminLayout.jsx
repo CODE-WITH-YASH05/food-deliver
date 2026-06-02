@@ -32,6 +32,11 @@ const AdminLayout = () => {
           icon: "people",
           label: "Users",
         },
+        {
+          path: "/admin/reviews",
+          icon: "",
+          label: "Reviews",
+        },
       ],
     },
 

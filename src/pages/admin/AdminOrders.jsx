@@ -181,22 +181,23 @@ const AdminOrders = () => {
     return parseFloat(price).toFixed(2);
   };
 
+  const formatTime = (date) => {
+    if (!date) return "N/A";
+
+    return new Date(date).toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+  };
+
   const formatDate = (date) => {
     if (!date) return "N/A";
+
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
       month: "short",
       year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
-
-  const formatTime = (date) => {
-    if (!date) return "N/A";
-    return new Date(date).toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
     });
   };
 
@@ -450,6 +451,13 @@ const AdminOrders = () => {
               orders.filter((o) => o.status === "cancelled").length}
           </p>
         </div>
+        <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl p-3">
+          <p className="text-white/80 text-xs">Revenue</p>
+
+          <p className="text-white text-2xl font-bold">
+            ₹{formatPrice(stats?.revenue || 0)}
+          </p>
+        </div>
       </div>
 
       {/* Search & Filters */}
@@ -651,9 +659,13 @@ const AdminOrders = () => {
                         {totalItems}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <span className="text-orange-400 font-bold text-sm">
-                          ₹{formatPrice(order.final_price || order.total_price)}
-                        </span>
+                        <p className="text-orange-400 font-bold text-sm">
+                          ₹{formatPrice(order.final_price)}
+                        </p>
+
+                        <p className="text-[10px] text-gray-500">
+                          GST: ₹{formatPrice(order.gst_amount || 0)}
+                        </p>
                       </td>
                       <td className="px-4 py-3">
                         <div>
@@ -1073,6 +1085,12 @@ const AdminOrders = () => {
                         <span className="text-gray-400">Subtotal</span>
                         <span className="text-white">
                           ₹{formatPrice(selectedOrder.total_price)}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">GST (5%)</span>
+                        <span className="text-white">
+                          ₹{formatPrice(selectedOrder.gst_amount || 0)}
                         </span>
                       </div>
                       <div className="flex justify-between">

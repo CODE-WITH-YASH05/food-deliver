@@ -36,60 +36,25 @@ API.interceptors.response.use(
   },
 );
 
-// Helper for API calls with error handling
-const safeApiCall = async (apiCall, fallbackData = null) => {
-  try {
-    const response = await apiCall();
-    return response;
-  } catch (error) {
-    if (error.response?.status === 404 && fallbackData !== null) {
-      return { data: fallbackData };
-    }
-    throw error;
-  }
-};
-
 export const deliveryApi = {
-  // ==============================================
   // AUTH & DASHBOARD
-  // ==============================================
-
-  // Login (same as user)
   login: (phone, password) => API.post("/login/", { phone, password }),
-
-  // Get Delivery Dashboard
   getDashboard: () => API.get("/delivery-dashboard/"),
 
-  // Get Assigned Orders
+  // ORDERS - FIXED to get correct data
   getOrders: () => API.get("/delivery-orders/"),
 
-  // ==============================================
   // ORDER ACTIONS
-  // ==============================================
-
-  // Accept Order
   acceptOrder: (orderId) => API.post("/accept-order/", { order_id: orderId }),
-
-  // Out for Delivery
   outForDelivery: (orderId) =>
     API.post("/out-for-delivery/", { order_id: orderId }),
-
-  // Verify Delivery OTP
   verifyOtp: (orderId, otp) =>
     API.post("/verify-delivery-otp/", { order_id: orderId, otp }),
-
-  // Reject Order (New)
   rejectOrder: (orderId, reason) =>
     API.post("/delivery/reject-order/", { order_id: orderId, reason }),
 
-  // ==============================================
-  // PROFILE MANAGEMENT
-  // ==============================================
-
-  // Get Delivery Profile
+  // PROFILE
   getProfile: () => API.get("/delivery/profile/"),
-
-  // Update Delivery Profile
   updateProfile: (data) => {
     const formData = new FormData();
     Object.keys(data).forEach((key) => {
@@ -101,85 +66,13 @@ export const deliveryApi = {
       headers: { "Content-Type": "multipart/form-data" },
     });
   },
-
-  // Update Live Location
   updateLocation: (latitude, longitude) =>
     API.patch("/delivery/profile/location/", { latitude, longitude }),
-
-  // Toggle Online Status
   toggleOnline: () => API.patch("/delivery/profile/toggle-status/"),
 
-  // Delete Profile
-  deleteProfile: () => API.delete("/delivery/profile/delete/"),
-
-  // ==============================================
-  // EARNINGS & HISTORY (With fallback)
-  // ==============================================
-
-  // Get Earnings
-  getEarnings: async () => {
-    return safeApiCall(() => API.get("/delivery/earnings/"), {
-      today: { earnings: 0, deliveries: 0 },
-      week: { earnings: 0, deliveries: 0 },
-      month: { earnings: 0, deliveries: 0 },
-      total_earnings: 0,
-      total_deliveries: 0,
-      history: [],
-    });
-  },
-
-  // Get Delivery History
-  getHistory: async () => {
-    return safeApiCall(() => API.get("/delivery/history/"), { orders: [] });
-  },
-
-  // ==============================================
-  // ADMIN ENDPOINTS (For Admin Panel)
-  // ==============================================
-
-  // Get All Delivery Boys (Admin)
-  getDeliveryBoys: () => API.get("/delivery-boys/"),
-
-  // Create Delivery Boy (Admin)
-  createDeliveryBoy: (data) => API.post("/create-delivery-boy/", data),
-
-  // Assign Delivery Boy to Order (Admin)
-  assignDeliveryBoy: (orderId, deliveryBoyId) =>
-    API.post("/assign-delivery-boy/", {
-      order_id: orderId,
-      delivery_boy_id: deliveryBoyId,
-    }),
-
-  // Admin Delivery Boys Details
-  adminDeliveryBoys: () => API.get("/admin/delivery-boys/"),
-
-  // ==============================================
-  // DELIVERY CHARGES (Admin)
-  // ==============================================
-
-  // Get Delivery Charges
-  getDeliveryCharges: () => API.get("/delivery-charges/"),
-
-  // Create Delivery Charge
-  createDeliveryCharge: (data) => API.post("/create-delivery-charge/", data),
-
-  // Update Delivery Charge
-  updateDeliveryCharge: (id, data) =>
-    API.put(`/update-delivery-charge/${id}/`, data),
-
-  // Delete Delivery Charge
-  deleteDeliveryCharge: (id) => API.delete(`/delete-delivery-charge/${id}/`),
-
-  // ==============================================
-  // CUSTOMER TRACKING
-  // ==============================================
-
-  // Get Delivery Location for Customer
-  getDeliveryLocation: (orderId) => API.get(`/delivery/location/${orderId}/`),
-
-  // Update Customer Live Location
-  updateCustomerLocation: (latitude, longitude) =>
-    API.post("/update-customer-live-location/,", { latitude, longitude }),
+  // EARNINGS & HISTORY
+  getEarnings: () => API.get("/delivery/earnings/"),
+  getHistory: () => API.get("/delivery/history/"),
 };
 
 export default deliveryApi;
