@@ -1,4 +1,3 @@
-// service/users/hook/useFood.js
 import { useEffect, useState } from "react";
 import { getFoods, getSystemStatus } from "../api/food";
 
